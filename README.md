@@ -1,30 +1,46 @@
-SmartCredit Colombia
-Descripción
+# SmartCredit Colombia
+
+## Descripción
+
 SmartCredit Colombia es una aplicación de Inteligencia Artificial orientada a la evaluación de riesgo crediticio para entidades financieras colombianas.
 
 La solución utiliza Machine Learning para analizar información financiera de los clientes y determinar si existe un riesgo alto o si la solicitud puede ser aprobada.
 
-Problema
+## Problema
+
 Las entidades financieras necesitan herramientas que permitan evaluar solicitudes de crédito de manera rápida, objetiva y basada en datos.
 
 Este proyecto busca apoyar la toma de decisiones mediante modelos de Inteligencia Artificial capaces de identificar patrones de riesgo financiero.
 
-Objetivo General
+## Objetivo General
+
 Desarrollar una aplicación web basada en Inteligencia Artificial para evaluar el riesgo crediticio de clientes potenciales mediante técnicas de Machine Learning.
 
-Tecnologías Utilizadas
-Python
-Streamlit
-Pandas
-NumPy
-Scikit-Learn
-Joblib
-Git
-GitHub
+## Tecnologías Utilizadas
 
-Arquitectura del Sistema
+- Python
+- Streamlit
+- Pandas
+- NumPy
+- Scikit-Learn
+- Joblib
+- Git
+- GitHub
 
-```markdown
+## Arquitectura del Sistema
+
+```text
+Usuario
+   ↓
+Interfaz Streamlit
+   ↓
+Modelo Random Forest
+   ↓
+Predicción de Riesgo
+   ↓
+Resultado Final
+```
+
 ## Variables Analizadas
 
 | Variable | Descripción |
@@ -35,47 +51,18 @@ Arquitectura del Sistema
 | Historial | Historial crediticio |
 | Riesgo | Variable objetivo |
 
-Resultados Iniciales
-El modelo Random Forest fue entrenado utilizando un conjunto de datos simulado de clientes financieros.
+## Resultados Iniciales
 
-Resultados obtenidos:
+- Accuracy: 1.0
+- Clasificación binaria de riesgo
+- Matriz de confusión generada
+- Predicción en tiempo real desde la aplicación web
 
-Accuracy: 1.0
-Clasificación binaria de riesgo
-Matriz de confusión generada
-Predicción en tiempo real desde la aplicación web
+## Estado Actual
 
-Estructura del Proyecto
-SmartCredit-Colombia
-
-│
-├── assets
-├── data
-├── models
-├── notebooks
-├── rag
-│
-├── app.py
-├── README.md
-├── requirements.txt
-└── .gitignore
-
-Ejecución Local
-Activar entorno virtual:
-
-venv\Scripts\activate
-Ejecutar la aplicación:
-
-streamlit run app.py
-
-Estado Actual
 ✅ Dataset creado
 
 ✅ Modelo Random Forest entrenado
-
-✅ Accuracy calculado
-
-✅ Matriz de confusión generada
 
 ✅ Aplicación Streamlit funcional
 
@@ -85,7 +72,8 @@ Estado Actual
 
 🚧 Implementación RAG en desarrollo
 
-Autor
+## Autor
+
 Elxin Hair Agudelo Castro
 
 Ingeniería de Sistemas
