@@ -13,6 +13,10 @@ scaler = joblib.load(
     "models/scaler.pkl"
 )
 
+modelo_mlp = joblib.load(
+    "models/modelo_mlp.pkl"
+)
+
 def buscar_documentacion(pregunta):
     
     carpeta_rag = "rag"
@@ -92,6 +96,10 @@ if st.button("Analizar Cliente"):
         datos
     )[0]
 
+    riesgo_mlp = modelo_mlp.predict(
+    datos
+    )[0]
+
     if riesgo == 1:
 
         st.error(
@@ -102,6 +110,22 @@ if st.button("Analizar Cliente"):
 
         st.success(
             "Crédito Aprobado"
+        )
+
+    st.subheader(
+        "Resultado Red Neuronal MLP"
+    )
+
+    if riesgo_mlp == 1:
+
+        st.error(
+            "MLP: Riesgo Alto"
+        )
+
+    else:
+
+        st.success(
+            "MLP: Crédito Aprobado"
         )
 
 st.divider()
