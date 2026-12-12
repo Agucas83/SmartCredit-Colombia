@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import os
 
 # Cargar modelos
 
@@ -11,6 +12,26 @@ modelo = joblib.load(
 scaler = joblib.load(
     "models/scaler.pkl"
 )
+
+def buscar_documentacion(pregunta):
+    
+    carpeta_rag = "rag"
+    
+    resultados = []
+
+    for archivo in os.listdir(carpeta_rag):
+
+        ruta = os.path.join(carpeta_rag, archivo)
+
+        with open(ruta, "r", encoding="utf-8") as f:
+
+            contenido = f.read()
+
+            resultados.append(
+                f"Documento: {archivo}\n\n{contenido}"
+            )
+
+    return "\n\n".join(resultados)
 
 st.title("SmartCredit Colombia")
 
@@ -82,3 +103,25 @@ if st.button("Analizar Cliente"):
         st.success(
             "Crédito Aprobado"
         )
+
+st.divider()
+
+st.subheader(
+    "Consulta Documental Financiera (RAG)"
+)
+
+pregunta = st.text_input(
+    "Realiza una pregunta"
+)
+
+if st.button("Consultar Documentos"):
+
+    respuesta = buscar_documentacion(
+        pregunta
+    )
+
+    st.text_area(
+        "Información encontrada",
+        respuesta,
+        height=300
+    )
